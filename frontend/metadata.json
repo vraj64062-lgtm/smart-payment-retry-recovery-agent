@@ -1,0 +1,6 @@
+{
+  "name": "Smart Payment Retry & Recovery Agent",
+  "description": "AI-driven payment retry timing and multi-channel recovery nudge analytics dashboard for Razorpay's AI Builder Internship 2026 hackathon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
