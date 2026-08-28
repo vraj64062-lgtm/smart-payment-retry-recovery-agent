@@ -208,7 +208,7 @@ export const NudgeFunnelChart: React.FC<NudgeFunnelChartProps> = ({ data }) => {
                   <span className="font-medium">Net Recovery Return Multiplier</span>
                 </div>
                 <span className="font-mono font-bold text-[#3ECF8E] text-sm">
-                  555.3x return on dispatch spend
+                  {data.roi_multiple}x return on dispatch spend
                 </span>
               </div>
             </div>

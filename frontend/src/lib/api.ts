@@ -12,7 +12,7 @@ export interface ApiResponse<T> {
 export async function fetchSummary(): Promise<ApiResponse<SummaryMetrics>> {
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2500);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(`${API_BASE_URL}/api/summary`, { signal: controller.signal });
     clearTimeout(timeoutId);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -30,7 +30,7 @@ export async function fetchSummary(): Promise<ApiResponse<SummaryMetrics>> {
 export async function fetchByReason(): Promise<ApiResponse<FailureReasonStat[]>> {
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2500);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(`${API_BASE_URL}/api/by-reason`, { signal: controller.signal });
     clearTimeout(timeoutId);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -48,7 +48,7 @@ export async function fetchByReason(): Promise<ApiResponse<FailureReasonStat[]>>
 export async function fetchNudgeFunnel(): Promise<ApiResponse<NudgeFunnelData>> {
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2500);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(`${API_BASE_URL}/api/nudge-funnel`, { signal: controller.signal });
     clearTimeout(timeoutId);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -66,7 +66,7 @@ export async function fetchNudgeFunnel(): Promise<ApiResponse<NudgeFunnelData>> 
 export async function fetchTransactions(limit: number = 50): Promise<ApiResponse<Transaction[]>> {
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2500);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(`${API_BASE_URL}/api/transactions?limit=${limit}`, { signal: controller.signal });
     clearTimeout(timeoutId);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

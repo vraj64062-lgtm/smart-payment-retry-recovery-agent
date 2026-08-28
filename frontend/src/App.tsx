@@ -26,7 +26,7 @@ import {
   MOCK_NUDGE_FUNNEL,
   MOCK_TRANSACTIONS,
 } from './lib/mockData';
-import { formatINRLakhs, formatPercent } from './lib/formatters';
+import { formatINR, formatINRLakhs, formatPercent } from './lib/formatters';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('baseline-vs-ai');
@@ -135,10 +135,10 @@ export default function App() {
           <StatCard
             id="stat-nudge-roi"
             title="Nudge ROI"
-            value={`${summary.uplift ? '555x' : '555x'}`}
-            subtitle="₹4.5L for ₹819 spent"
+            value={`${nudgeFunnel.roi_multiple}x`}
+            subtitle={`${formatINR(nudgeFunnel.amount_recovered_inr)} for ${formatINR(nudgeFunnel.campaign_cost_inr)} spent`}
             badge={{
-              text: '488 saved',
+              text: `${nudgeFunnel.converted} saved`,
               type: 'warning',
             }}
             iconType="zap"
